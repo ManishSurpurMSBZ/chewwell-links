@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.msbizconsulting.chewwell",
+      "sha256_cert_fingerprints": [
+        "B9:3E:03:3E:F1:88:16:5A:86:47:3F:03:2D:04:80:36:AB:1D:6F:CE:07:30:EA:BE:46:B7:D8:22:A3:E1:7D:CA"
+      ]
+    }
+  }
+]

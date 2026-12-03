@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect with your dental clinic · ChewWell</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #FFF8F3; color: #2B1A10; }
+  header { background: linear-gradient(135deg, #E06F22, #C25A14); color: #fff;
+           padding: 40px 24px 48px; text-align: center; border-radius: 0 0 28px 28px; }
+  header h1 { margin: 0; font-size: 32px; }
+  header p { margin: 8px 0 0; font-weight: 600; }
+  main { max-width: 440px; margin: -24px auto 0; padding: 0 16px 40px; }
+  .card { background: #fff; border: 1px solid #F1DCCD; border-radius: 18px; padding: 22px;
+          text-align: center; box-shadow: 0 6px 18px rgba(237,125,49,.15); }
+  .code { font-size: 30px; font-weight: 800; letter-spacing: 4px; color: #B4500F; margin: 8px 0 4px; }
+  a.btn { display: block; background: #B4500F; color: #fff; text-decoration: none; font-weight: 700;
+          padding: 14px; border-radius: 12px; margin-top: 18px; font-size: 17px; }
+  .small { font-size: 14px; color: #6b5547; margin-top: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ChewWell</h1>
+  <p>Healthy smiles for the whole family</p>
+</header>
+<main>
+  <div class="card">
+    <div id="msg">Opening the Play Store…</div>
+    <div class="small">Your clinic code</div>
+    <div class="code" id="code">—</div>
+    <a class="btn" id="play" href="#">Get ChewWell on Google Play</a>
+    <div class="small" id="note">
+      After installing, sign in and the app will offer to connect you with this clinic.
+      You can also enter the code above under Family &rarr; Link clinic.
+    </div>
+  </div>
+</main>
+<script>
+  // Links look like https://chewwell.msbizconsulting.com/c/?k=K7P2M9XH
+  // If ChewWell is installed, Android opens the app instead of this page.
+  var pkg = 'com.msbizconsulting.chewwell';
+  var raw = (new URLSearchParams(location.search).get('k') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var code = /^[A-HJKMNP-Z2-9]{8}$/.test(raw) ? raw : '';
+  var ref = encodeURIComponent(code ? 'clinic=' + code : 'utm_source=clinic_poster');
+  var web = 'https://play.google.com/store/apps/details?id=' + pkg + '&referrer=' + ref;
+  var market = 'market://details?id=' + pkg + '&referrer=' + ref;
+  document.getElementById('code').textContent = code ? code.slice(0, 4) + '-' + code.slice(4) : '—';
+  var isAndroid = /android/i.test(navigator.userAgent);
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var play = document.getElementById('play');
+  play.href = isAndroid ? market : web;
+  if (isIOS) {
+    document.getElementById('msg').textContent = 'The iPhone app is coming soon.';
+    play.style.display = 'none';
+    document.getElementById('note').textContent =
+      'Please ask your clinic for help, or keep this code for when the iPhone app is available.';
+  } else if (isAndroid) {
+    location.href = market;                       // open the Play Store app
+    setTimeout(function () { location.href = web; }, 1500);  // fallback: Play Store website
+  } else {
+    document.getElementById('msg').textContent = 'Open this link on your Android phone to get the app.';
+  }
+</script>
+</body>
+</html>
